@@ -1,0 +1,9 @@
+# Database
+*.db
+jrnl.db
+
+# Config files
+.htaccess
+
+# Project specific files
+/old/
