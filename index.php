@@ -45,6 +45,12 @@ $error_message = '';
 $view = $_GET['view'] ?? 'journal';
 $onThisDay = isset($_GET['onthisday']);
 
+// Calculate today's date and the URL for direct editing
+$today = date('Y-m-d');
+// The URL will look like: index.php?date=2025-11-06&action=edit
+$editTodayUrl = 'index.php?edit=' . $today;
+
+
 if ($view === 'stats') {
     // STATS VIEW LOGIC (Moved from stats.php)
     $totalEntries = $db->query("SELECT COUNT(*) FROM jrnl_entries")->fetchColumn();
@@ -543,6 +549,7 @@ if ($view === 'stats') {
             <a href="index.php">📖 Journal</a>
             <a href="?onthisday=1">📅 On This Day</a>
             <a href="?view=stats">📊 Stats</a>
+            <a href="<?= $editTodayUrl; ?>" class="nav-button">Today ✍️</a>
         </div>
 
         <?php if ($view === 'stats'): ?>
