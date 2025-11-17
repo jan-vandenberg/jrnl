@@ -62,6 +62,20 @@ if ($view === 'stats') {
     $firstEntry = $db->query("SELECT MIN(date) FROM jrnl_entries")->fetchColumn();
     $lastEntry = $db->query("SELECT MAX(date) FROM jrnl_entries")->fetchColumn();
 
+    $totalWords = $db->query(" SELECT SUM(LENGTH(activities) - LENGTH(REPLACE(activities, ' ', '')) ) + COUNT(activities) FROM jrnl_entries WHERE activities != '' ") ->fetchColumn();
+    
+    // If the result is NULL (no entries), set it to 0
+    if ($totalWords === false || $totalWords === null) {
+        $totalWords = 0;
+    }
+
+    // Calculate Average Words Per Entry
+    $averageWords = 0;
+    if ($totalEntries > 0) {
+        // Round to the nearest whole number for simplicity
+        $averageWords = round($totalWords / $totalEntries);
+    }
+
     $happyPercentage = $totalEntries > 0 ? round(($happyDays / $totalEntries) * 100, 1) : 0;
 
     // Calculate streak
@@ -598,6 +612,17 @@ if ($view === 'stats') {
                 <div class="stat-sub">entries written</div>
             </div>
 
+            <div class="stat-box">
+                <div class="stat-label">✍️ Avg Words/Entry</div>
+                <div class="stat-value"><?= number_format($averageWords); ?></div>
+                <div class="stat-sub">per journal entry</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-label">✍️ Total Logged Words</div>
+                <div class="stat-value"><?= number_format($totalWords); ?></div>
+                <div class="stat-sub">across all entries</div>
+            </div>
             <?php if ($firstEntry && $lastEntry): ?>
             <div class="stat-box">
                 <div class="stat-label">📆 Period</div>
